@@ -159,7 +159,7 @@ public class IptvHubChannel : IChannel, IRequiresMediaInfoCallback, IHasCacheKey
 
         return new MediaSourceInfo
         {
-            Id = channel.Key,
+            Id = string.Empty,
             Name = channel.Name,
             Path = channel.Url,
             Protocol = MediaProtocol.Http,
