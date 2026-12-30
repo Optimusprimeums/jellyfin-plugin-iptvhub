@@ -15,6 +15,7 @@ All settings are on the plugin's page: **Dashboard → Plugins → IPTV Hub**.
 | **Add channels and guide to Jellyfin Live TV** | On | Creates one M3U tuner per playlist and an XMLTV guide in Jellyfin Live TV, and tags Live TV channels with their categories. Turning it off removes the tuners and guide the plugin added. |
 | **Show raw playlist groups as folders** | On | Adds the playlist's own groups as extra folders in the IPTV Hub channel. Only used when automatic categories are off, since otherwise the groups already are categories. |
 | **Show an "All Channels" folder** | On | Adds an *All Channels* folder after the category folders. If nothing else would be shown, it appears anyway. |
+| **Probe streams before playback** | Off | Reads the codecs of a stream before playing it from the IPTV Hub channel, so Jellyfin can copy the video instead of re-encoding it. Turn it on if channels play in Live TV but stutter or stay black in the IPTV Hub folders. Playback starts a few seconds later and the stream is opened one extra time, which matters if your provider limits connections. |
 | **Guide days to keep** | 3 | How many days ahead of guide data to keep (1–14). More days means a bigger guide and slower Live TV guide refreshes. |
 | **Download playlists/guides again after (hours)** | 12 | How long a downloaded copy is reused before downloading again. It's also the default interval of the scheduled task (see below). |
 

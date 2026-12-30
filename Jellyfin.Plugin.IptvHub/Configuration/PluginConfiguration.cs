@@ -129,6 +129,12 @@ public class PluginConfiguration : BasePluginConfiguration
     /// <summary>Gets or sets a value indicating whether guide URLs advertised by playlists (x-tvg-url) are loaded automatically.</summary>
     public bool UsePlaylistGuideUrls { get; set; } = true;
 
+    /// <summary>
+    /// Gets or sets a value indicating whether streams played from the IPTV Hub channel are probed first,
+    /// so that Jellyfin knows their codecs and can copy them instead of re-encoding.
+    /// </summary>
+    public bool ProbeStreamsBeforePlayback { get; set; }
+
     /// <summary>Gets or sets how many days of guide data are kept.</summary>
     public int GuideDays { get; set; } = 3;
 
