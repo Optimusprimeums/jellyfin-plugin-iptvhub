@@ -120,6 +120,7 @@
                 <label class="checkboxContainer"><input is="emby-checkbox" type="checkbox" id="ihRegisterLiveTv"><span>Add channels and guide to Jellyfin Live TV (creates an M3U tuner per playlist and an XMLTV guide)</span></label>
                 <label class="checkboxContainer"><input is="emby-checkbox" type="checkbox" id="ihShowGroups"><span>Show raw playlist groups as folders in the IPTV Hub channel (only when automatic categories are off)</span></label>
                 <label class="checkboxContainer"><input is="emby-checkbox" type="checkbox" id="ihShowAll"><span>Show an "All Channels" folder</span></label>
+                <label class="checkboxContainer"><input is="emby-checkbox" type="checkbox" id="ihProbe"><span>Probe streams before playback from the IPTV Hub channel (starts a few seconds later, but lets Jellyfin copy the video instead of re-encoding it)</span></label>
                 <div class="inputContainer"><input is="emby-input" type="number" id="ihGuideDays" min="1" max="14" label="Guide days to keep"></div>
                 <div class="inputContainer"><input is="emby-input" type="number" id="ihRefreshHours" min="1" max="168" label="Download playlists/guides again after (hours)"></div>
                 <p class="ih-muted">External players can use <code id="ihPlaylistUrl"></code> and <code id="ihGuideUrl"></code> (add <code>?ApiKey=…</code>, or <code>&amp;ApiKey=…</code> after other parameters, with a key from Dashboard → API Keys).</p>
@@ -427,6 +428,7 @@
                     $('#ihRegisterLiveTv').checked = config.RegisterWithLiveTv;
                     $('#ihShowGroups').checked = config.ShowPlaylistGroups;
                     $('#ihShowAll').checked = config.ShowAllChannelsFolder;
+                    $('#ihProbe').checked = config.ProbeStreamsBeforePlayback;
                     $('#ihUsePlaylistGuides').checked = config.UsePlaylistGuideUrls;
                     $('#ihGuideDays').value = config.GuideDays;
                     $('#ihRefreshHours').value = config.RefreshIntervalHours;
@@ -441,6 +443,7 @@
                 config.RegisterWithLiveTv = $('#ihRegisterLiveTv').checked;
                 config.ShowPlaylistGroups = $('#ihShowGroups').checked;
                 config.ShowAllChannelsFolder = $('#ihShowAll').checked;
+                config.ProbeStreamsBeforePlayback = $('#ihProbe').checked;
                 config.UsePlaylistGuideUrls = $('#ihUsePlaylistGuides').checked;
                 config.GuideDays = parseInt($('#ihGuideDays').value, 10) || 3;
                 config.RefreshIntervalHours = parseInt($('#ihRefreshHours').value, 10) || 12;

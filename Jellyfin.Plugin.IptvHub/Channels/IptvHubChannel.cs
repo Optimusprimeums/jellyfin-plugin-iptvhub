@@ -8,11 +8,13 @@ using System.Threading.Tasks;
 using Jellyfin.Plugin.IptvHub.Models;
 using Jellyfin.Plugin.IptvHub.Services;
 using MediaBrowser.Controller.Channels;
+using MediaBrowser.Controller.MediaEncoding;
 using MediaBrowser.Controller.Providers;
 using MediaBrowser.Model.Channels;
 using MediaBrowser.Model.Dto;
 using MediaBrowser.Model.Entities;
 using MediaBrowser.Model.MediaInfo;
+using Microsoft.Extensions.Logging;
 
 namespace Jellyfin.Plugin.IptvHub.Channels;
 
@@ -28,9 +30,14 @@ public class IptvHubChannel : IChannel, IRequiresMediaInfoCallback, IHasCacheKey
 
     private readonly IptvManager _manager;
 
-    public IptvHubChannel(IptvManager manager)
+    private readonly IMediaEncoder? _mediaEncoder;
+    private readonly ILogger<IptvHubChannel>? _logger;
+
+    public IptvHubChannel(IptvManager manager, IMediaEncoder? mediaEncoder = null, ILogger<IptvHubChannel>? logger = null)
     {
         _manager = manager;
+        _mediaEncoder = mediaEncoder;
+        _logger = logger;
     }
 
     /// <inheritdoc />
@@ -127,13 +134,21 @@ public class IptvHubChannel : IChannel, IRequiresMediaInfoCallback, IHasCacheKey
     }
 
     /// <inheritdoc />
-    public Task<IEnumerable<MediaSourceInfo>> GetChannelItemMediaInfo(string id, CancellationToken cancellationToken)
+    public async Task<IEnumerable<MediaSourceInfo>> GetChannelItemMediaInfo(string id, CancellationToken cancellationToken)
     {
         var key = id[(id.LastIndexOf(Separator) + 1)..];
-        IEnumerable<MediaSourceInfo> result = _manager.Snapshot.ByKey.TryGetValue(key, out var channel)
-            ? new[] { MediaSource(channel) }
-            : Array.Empty<MediaSourceInfo>();
-        return Task.FromResult(result);
+        if (!_manager.Snapshot.ByKey.TryGetValue(key, out var channel))
+        {
+            return Array.Empty<MediaSourceInfo>();
+        }
+
+        var source = MediaSource(channel);
+        if (_mediaEncoder is not null && Plugin.Instance!.Configuration.ProbeStreamsBeforePlayback)
+        {
+            await StreamProber.ProbeAsync(_mediaEncoder, source, _logger, cancellationToken).ConfigureAwait(false);
+        }
+
+        return new[] { source };
     }
 
     /// <inheritdoc />
